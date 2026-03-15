@@ -3,6 +3,9 @@
 [English](./README.md)
 
 `PingTest` 是一个基于 WPF 和 .NET 构建的 Windows 桌面 Ping 测试工具。
+类似常见的Ping，在Ping的基础上增加了平均延迟、最大延迟、最小延迟、平均丢包率、丢包次数等。
+
+支持一键导出测试数据到本地
 
 ## 功能特性
 
