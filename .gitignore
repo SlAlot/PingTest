@@ -1,0 +1,34 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Editors
+.idea/
+.vscode/
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+publish/
+artifacts/
+TestResults/
+
+# Packages and archives
+*.nupkg
+*.snupkg
+*.zip
+
+# Logs and caches
+*.log
+*.tmp
+*.cache
+*.pidb
+*.svclog
+*.pdb
+
+# OS files
+Thumbs.db
+Desktop.ini
