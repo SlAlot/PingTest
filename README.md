@@ -3,6 +3,11 @@
 [简体中文](./README.zh-CN.md)
 
 `PingTest` is a Windows desktop ping test tool built with WPF on .NET.
+It extends the basic ping workflow with average latency, maximum latency, minimum latency, average packet loss, packet loss count, and one-click local data export.
+
+## Download
+
+Prebuilt packages are available on the [GitHub Releases](https://github.com/SlAlot/PingTest/releases) page.
 
 ## Features
 
@@ -42,7 +47,9 @@ dotnet build .\PingTest.sln
 dotnet run --project .\PingTest\PingTest.csproj
 ```
 
-## Publish
+## Local Packaging (Optional for Developers)
+
+Only needed if you want to build a distributable package locally:
 
 ```powershell
 dotnet publish .\PingTest\PingTest.csproj -c Release -o .\publish
