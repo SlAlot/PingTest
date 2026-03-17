@@ -6,7 +6,7 @@
     <Application.Resources>
         <FontFamily x:Key="DefaultFont">Segoe UI</FontFamily>
 
-        <!-- 全局字体渲染设置 - 解决模糊问题 -->
+        <!-- 全局字体渲染设置 - 解决模糊 -->
         <Style TargetType="Window">
             <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
             <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>

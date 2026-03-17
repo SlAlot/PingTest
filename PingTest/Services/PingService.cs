@@ -6,81 +6,63 @@ using PingTest.Resources;
 
 namespace PingTest.Services;
 
-/// <summary>
-/// Ping 测试服务
-/// </summary>
 public class PingService : IDisposable
 {
-    private readonly List<PingResult> _results = new();
+    private readonly List<PingResult> _results = [];
     private readonly object _lock = new();
-    private CancellationTokenSource? _cancellationTokenSource;
-    private bool _isRunning;
-    private bool _isPaused;
-    private string _targetAddress = string.Empty;
-    private int _pingInterval = 1000; // 默认 1 秒
     private readonly string _dataFilePath;
     private readonly System.Timers.Timer _saveTimer;
     private readonly ManualResetEventSlim _pauseEvent = new(true);
 
-    /// <summary>
-    /// 是否正在运行
-    /// </summary>
+    private CancellationTokenSource? _cancellationTokenSource;
+    private Task? _pingTask;
+    private bool _isRunning;
+    private bool _isPaused;
+    private string _targetAddress = string.Empty;
+    private int _pingInterval = 1000;
+
     public bool IsRunning => _isRunning;
-
-    /// <summary>
-    /// 是否已暂停
-    /// </summary>
     public bool IsPaused => _isPaused;
-
-    /// <summary>
-    /// 当前目标地址
-    /// </summary>
     public string TargetAddress => _targetAddress;
 
-    /// <summary>
-    /// Ping 间隔（毫秒）
-    /// </summary>
     public int PingInterval
     {
         get => _pingInterval;
-        set => _pingInterval = Math.Max(100, value); // 最小 100ms
+        set => _pingInterval = Math.Max(100, value);
     }
 
     public PingService()
     {
-        // 设置数据文件路径到用户文档目录
         var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
         var pingTestFolder = Path.Combine(appDataPath, "PingTest");
         Directory.CreateDirectory(pingTestFolder);
         _dataFilePath = Path.Combine(pingTestFolder, "ping_data.json");
 
-        // 加载保存的数据
         LoadData();
 
-        // 每分钟自动保存数据
         _saveTimer = new System.Timers.Timer(60000);
         _saveTimer.Elapsed += (s, e) => SaveData();
         _saveTimer.Start();
     }
 
-    /// <summary>
-    /// 加载保存的数据
-    /// </summary>
     private void LoadData()
     {
         try
         {
-            if (File.Exists(_dataFilePath))
+            if (!File.Exists(_dataFilePath))
             {
-                var json = File.ReadAllText(_dataFilePath);
-                var data = JsonSerializer.Deserialize<List<PingResult>>(json);
-                if (data != null)
-                {
-                    // 只保留最近24小时的数据
-                    var cutoff = DateTime.Now.AddHours(-24);
-                    _results.AddRange(data.Where(r => r.Timestamp >= cutoff));
-                }
+                return;
             }
+
+            var json = File.ReadAllText(_dataFilePath);
+            var data = JsonSerializer.Deserialize<List<PingResult>>(json);
+            if (data == null)
+            {
+                return;
+            }
+
+            var cutoff = DateTime.Now.AddHours(-24);
+            _results.AddRange(data.Where(r => r.Timestamp >= cutoff));
         }
         catch (Exception ex)
         {
@@ -88,9 +70,6 @@ public class PingService : IDisposable
         }
     }
 
-    /// <summary>
-    /// 保存数据到文件
-    /// </summary>
     public void SaveData()
     {
         try
@@ -107,9 +86,6 @@ public class PingService : IDisposable
         }
     }
 
-    /// <summary>
-    /// 导出数据到 CSV 文件
-    /// </summary>
     public string ExportToCsv(TimeSpan duration, int pauseCount, DateTime? startTime = null, string? filePath = null)
     {
         if (string.IsNullOrEmpty(filePath))
@@ -119,18 +95,17 @@ public class PingService : IDisposable
             filePath = Path.Combine(documentsPath, $"PingTest_{timestamp}.csv");
         }
 
-        var results = GetResults();
-        var stats = GetStatistics();
+        var results = startTime.HasValue ? GetResultsSince(startTime.Value) : GetResults();
+        var stats = BuildStatistics(results);
         var lines = new List<string>();
         var actualStartTime = startTime ?? results.OrderBy(r => r.Timestamp).FirstOrDefault()?.Timestamp;
 
-        // 添加统计信息头部
         lines.Add("# PingTest 导出数据");
         lines.Add($"# {Strings.Instance.ExportTime}: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
         lines.Add($"# {Strings.Instance.StartTime}: {(actualStartTime.HasValue ? actualStartTime.Value.ToString("yyyy-MM-dd HH:mm:ss") : "--")}");
         lines.Add($"# {Strings.Instance.Target}: {TargetAddress}");
         lines.Add($"# {Strings.Instance.Duration}: {duration:hh\\:mm\\:ss}");
-        lines.Add($"#");
+        lines.Add("#");
         lines.Add($"# --- {Strings.Instance.Statistics} ---");
         lines.Add($"# {Strings.Instance.TotalTests}: {stats.TotalPings}");
         lines.Add($"# {Strings.Instance.AverageLatency}: {stats.AverageLatency:F1}");
@@ -138,9 +113,7 @@ public class PingService : IDisposable
         lines.Add($"# {Strings.Instance.MinLatency}: {stats.MinLatency}");
         lines.Add($"# {Strings.Instance.PacketLossRate}: {stats.PacketLossRate:F1}%");
         lines.Add($"# {Strings.Instance.PacketLossCount}: {stats.TimeoutCount}");
-        lines.Add($"#");
-        
-        // 添加 CSV 表头
+        lines.Add("#");
         lines.Add($"{Strings.Instance.Time},{Strings.Instance.Target},{Strings.Instance.Latency},{Strings.Instance.Status}");
 
         foreach (var result in results)
@@ -153,9 +126,6 @@ public class PingService : IDisposable
         return filePath;
     }
 
-    /// <summary>
-    /// 获取所有测试结果
-    /// </summary>
     public IReadOnlyList<PingResult> GetResults()
     {
         lock (_lock)
@@ -164,9 +134,14 @@ public class PingService : IDisposable
         }
     }
 
-    /// <summary>
-    /// 获取最近24小时的数据
-    /// </summary>
+    public IReadOnlyList<PingResult> GetResultsSince(DateTime startTime)
+    {
+        lock (_lock)
+        {
+            return _results.Where(r => r.Timestamp >= startTime).ToList();
+        }
+    }
+
     public IReadOnlyList<PingResult> GetRecentResults()
     {
         var cutoff = DateTime.Now.AddHours(-24);
@@ -176,16 +151,13 @@ public class PingService : IDisposable
         }
     }
 
-    /// <summary>
-    /// 清空所有数据
-    /// </summary>
     public void ClearResults()
     {
         lock (_lock)
         {
             _results.Clear();
         }
-        // 删除保存的数据文件
+
         try
         {
             if (File.Exists(_dataFilePath))
@@ -193,36 +165,33 @@ public class PingService : IDisposable
                 File.Delete(_dataFilePath);
             }
         }
-        catch { }
+        catch
+        {
+        }
     }
 
-    /// <summary>
-    /// 暂停 Ping 测试
-    /// </summary>
     public void PausePing()
     {
-        if (_isRunning && !_isPaused)
+        if (!_isRunning || _isPaused)
         {
-            _isPaused = true;
-            _pauseEvent.Reset();
+            return;
         }
+
+        _isPaused = true;
+        _pauseEvent.Reset();
     }
 
-    /// <summary>
-    /// 恢复 Ping 测试
-    /// </summary>
     public void ResumePing()
     {
-        if (_isRunning && _isPaused)
+        if (!_isRunning || !_isPaused)
         {
-            _isPaused = false;
-            _pauseEvent.Set();
+            return;
         }
+
+        _isPaused = false;
+        _pauseEvent.Set();
     }
 
-    /// <summary>
-    /// 开始 Ping 测试
-    /// </summary>
     public async Task StartPingAsync(string targetAddress)
     {
         if (_isRunning)
@@ -236,36 +205,46 @@ public class PingService : IDisposable
         _isPaused = false;
         _pauseEvent.Set();
 
-        _ = Task.Run(async () => await PingLoopAsync(_cancellationTokenSource.Token));
+        _pingTask = Task.Run(() => PingLoopAsync(_cancellationTokenSource.Token));
     }
 
-    /// <summary>
-    /// 停止 Ping 测试
-    /// </summary>
     public async Task StopPingAsync()
     {
         _isPaused = false;
         _pauseEvent.Set();
         _cancellationTokenSource?.Cancel();
+
+        if (_pingTask != null)
+        {
+            try
+            {
+                await _pingTask;
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            finally
+            {
+                _pingTask = null;
+            }
+        }
+
         _isRunning = false;
-        SaveData(); // 停止时保存数据
-        await Task.CompletedTask;
+        SaveData();
     }
 
-    /// <summary>
-    /// Ping 循环
-    /// </summary>
     private async Task PingLoopAsync(CancellationToken cancellationToken)
     {
         using var ping = new Ping();
 
         while (!cancellationToken.IsCancellationRequested)
         {
-            // 等待恢复信号（如果已暂停）
             _pauseEvent.Wait(cancellationToken);
 
             if (cancellationToken.IsCancellationRequested)
+            {
                 break;
+            }
 
             var result = new PingResult
             {
@@ -290,7 +269,6 @@ public class PingService : IDisposable
             lock (_lock)
             {
                 _results.Add(result);
-                // 清理超过24小时的数据
                 var cutoff = DateTime.Now.AddHours(-24);
                 _results.RemoveAll(r => r.Timestamp < cutoff);
             }
@@ -306,16 +284,23 @@ public class PingService : IDisposable
         }
     }
 
-    /// <summary>
-    /// 获取统计信息
-    /// </summary>
     public PingStatistics GetStatistics()
     {
-        var stats = new PingStatistics();
-        var results = GetRecentResults();
+        return BuildStatistics(GetRecentResults());
+    }
 
+    public PingStatistics GetStatisticsSince(DateTime startTime)
+    {
+        return BuildStatistics(GetResultsSince(startTime));
+    }
+
+    private static PingStatistics BuildStatistics(IReadOnlyCollection<PingResult> results)
+    {
+        var stats = new PingStatistics();
         if (results.Count == 0)
+        {
             return stats;
+        }
 
         var validResults = results.Where(r => !r.IsTimeout).ToList();
         var timeoutResults = results.Where(r => r.IsTimeout).ToList();
@@ -331,10 +316,7 @@ public class PingService : IDisposable
             stats.MaxLatency = validResults.Max(r => r.Latency);
         }
 
-        stats.PacketLossRate = results.Count > 0 
-            ? (double)timeoutResults.Count / results.Count * 100 
-            : 0;
-
+        stats.PacketLossRate = (double)timeoutResults.Count / results.Count * 100;
         return stats;
     }
 
@@ -349,9 +331,6 @@ public class PingService : IDisposable
     }
 }
 
-/// <summary>
-/// Ping 统计数据
-/// </summary>
 public class PingStatistics
 {
     public int TotalPings { get; set; }

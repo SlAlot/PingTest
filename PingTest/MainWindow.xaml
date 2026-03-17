@@ -9,9 +9,9 @@
         mc:Ignorable="d"
         Title="{Binding WindowTitle}"
         Icon="/Assets/PingTest.ico"
-        Height="740"
-        Width="1200"
-        MinHeight="540"
+        Height="680"
+        Width="1120"
+        MinHeight="520"
         MinWidth="860"
         WindowStartupLocation="CenterScreen"
         FontFamily="{DynamicResource DefaultFont}"
@@ -126,13 +126,13 @@
         </Style>
 
         <Style x:Key="ToolbarChipButtonStyle" TargetType="Button">
-            <Setter Property="Padding" Value="12,7"/>
-            <Setter Property="MinWidth" Value="74"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="MinWidth" Value="68"/>
             <Setter Property="Background" Value="#FFFFFF"/>
             <Setter Property="BorderBrush" Value="#D7E3F3"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Foreground" Value="#31507A"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="11"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
@@ -142,7 +142,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="14"
+                                CornerRadius="12"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
@@ -165,12 +165,12 @@
         </Style>
 
         <Style x:Key="BaseActionButtonStyle" TargetType="Button">
-            <Setter Property="Padding" Value="16,10"/>
-            <Setter Property="Margin" Value="0,0,8,0"/>
-            <Setter Property="MinWidth" Value="92"/>
-            <Setter Property="MinHeight" Value="40"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="MinWidth" Value="84"/>
+            <Setter Property="MinHeight" Value="36"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontSize" Value="12"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
@@ -180,7 +180,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="14"
+                                CornerRadius="12"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
@@ -280,15 +280,19 @@
         </Style>
 
         <Style x:Key="QuickNodeButtonStyle" TargetType="Button">
-            <Setter Property="Padding" Value="12,7"/>
-            <Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="Width" Value="78"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Margin" Value="0,0,6,6"/>
             <Setter Property="Background" Value="#F8FBFF"/>
             <Setter Property="BorderBrush" Value="#D9E6F6"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Foreground" Value="#36537A"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="11"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
@@ -296,7 +300,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="12"
+                                CornerRadius="11"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
@@ -359,6 +363,115 @@
                                 <Setter Property="BorderBrush" Value="#25344D"/>
                                 <Setter Property="CaretBrush" Value="#93C5FD"/>
                             </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CompactInputTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource InputTextBoxStyle}">
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="MinHeight" Value="34"/>
+        </Style>
+
+        <Style x:Key="OptionCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#10233C"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding DataContext.IsDarkTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                    <Setter Property="Foreground" Value="#F8FAFC"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="TimeSegmentTextBoxStyle" TargetType="TextBox" BasedOn="{StaticResource CompactInputTextBoxStyle}">
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="MaxLength" Value="2"/>
+        </Style>
+
+        <Style x:Key="TimerMenuToggleButtonStyle" TargetType="ToggleButton">
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="MinWidth" Value="144"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#CAD9EF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#36537A"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="RootBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="RootBorder" Property="Opacity" Value="0.94"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="RootBorder" Property="Opacity" Value="0.84"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="RootBorder" Property="Background" Value="#EAF2FF"/>
+                                <Setter TargetName="RootBorder" Property="BorderBrush" Value="#B8D1FF"/>
+                                <Setter Property="Foreground" Value="#1D4ED8"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="RootBorder" Property="Background" Value="#E4EAF3"/>
+                                <Setter TargetName="RootBorder" Property="BorderBrush" Value="#E4EAF3"/>
+                                <Setter Property="Foreground" Value="#98A7BC"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding DataContext.IsDarkTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                                <Setter Property="Background" Value="#162438"/>
+                                <Setter Property="BorderBrush" Value="#3B557A"/>
+                                <Setter Property="Foreground" Value="#F2F7FF"/>
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding DataContext.IsDarkTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="True"/>
+                                    <Condition Binding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsChecked}" Value="True"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Background" Value="#DCE9FF"/>
+                                <Setter Property="BorderBrush" Value="#8FB3E8"/>
+                                <Setter Property="Foreground" Value="#10233C"/>
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding DataContext.IsDarkTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="True"/>
+                                    <Condition Binding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsMouseOver}" Value="True"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Background" Value="#1B2C43"/>
+                                <Setter Property="BorderBrush" Value="#5577A6"/>
+                                <Setter Property="Foreground" Value="#F7FBFF"/>
+                            </MultiDataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding DataContext.IsDarkTheme, RelativeSource={RelativeSource AncestorType=Window}}" Value="True"/>
+                                    <Condition Binding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=IsEnabled}" Value="False"/>
+                                </MultiDataTrigger.Conditions>
+                                <Setter Property="Background" Value="#182231"/>
+                                <Setter Property="BorderBrush" Value="#233247"/>
+                                <Setter Property="Foreground" Value="#61758F"/>
+                            </MultiDataTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -461,7 +574,7 @@
         </Style>
     </Window.Resources>
 
-    <Grid Margin="16">
+    <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -473,8 +586,8 @@
         <Border x:Name="NotificationBanner"
                 Grid.Row="0"
                 Style="{StaticResource InfoBannerStyle}"
-                Padding="16,12"
-                Margin="0,0,0,14">
+                Padding="14,10"
+                Margin="0,0,0,10">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -519,36 +632,87 @@
             </Grid>
         </Border>
 
-        <Grid Grid.Row="1" Margin="0,0,0,14">
+        <Grid Grid.Row="1" Margin="0,0,0,8">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Border Width="46"
-                        Height="46"
-                        Padding="6"
-                        Margin="0,0,12,0"
+                <Border Width="40"
+                        Height="40"
+                        Padding="5"
+                        Margin="0,0,8,0"
                         Style="{StaticResource LogoBorderStyle}">
                     <Image Source="/Assets/PingTestLogo.png"
                            Stretch="Uniform"
                            RenderOptions.BitmapScalingMode="HighQuality"/>
                 </Border>
                 <StackPanel>
-                    <TextBlock Text="PingTest" FontSize="28" FontWeight="Bold" Style="{StaticResource PrimaryTextStyle}"/>
-                    <TextBlock Text="网络延迟测试工具 · v1.08" FontSize="13" Style="{StaticResource SecondaryTextStyle}" Margin="0,2,0,0"/>
+                    <TextBlock Text="PingTest" FontSize="23" FontWeight="Bold" Style="{StaticResource PrimaryTextStyle}"/>
+                    <TextBlock Text="网络延迟测试工具 · v1.10" FontSize="11" Style="{StaticResource SecondaryTextStyle}" Margin="0,1,0,0"/>
                 </StackPanel>
             </StackPanel>
 
-            <TextBlock Grid.Column="1"
+            <ToggleButton x:Name="TimerMenuButton"
+                          Grid.Column="1"
+                          IsChecked="{Binding IsTimerMenuOpen, Mode=TwoWay}"
+                          Margin="0,0,10,0"
+                          VerticalAlignment="Center"
+                          Style="{StaticResource TimerMenuToggleButtonStyle}">
+                <StackPanel>
+                    <TextBlock Text="定时停止" FontSize="12" FontWeight="SemiBold">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="#36537A"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsDarkTheme}" Value="True">
+                                        <Setter Property="Foreground" Value="#F2F7FF"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsTimerMenuOpen}" Value="True">
+                                        <Setter Property="Foreground" Value="#10233C"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="{Binding AutoStopSummary}"
+                               Margin="0,2,0,0"
+                               FontSize="10"
+                               Opacity="1">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="#5F7391"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsDarkTheme}" Value="True">
+                                        <Setter Property="Foreground" Value="#C2D4EE"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsTimerMenuOpen}" Value="True">
+                                        <Setter Property="Foreground" Value="#4E678B"/>
+                                    </DataTrigger>
+                                    <MultiDataTrigger>
+                                        <MultiDataTrigger.Conditions>
+                                            <Condition Binding="{Binding IsDarkTheme}" Value="True"/>
+                                            <Condition Binding="{Binding IsTimerMenuOpen}" Value="True"/>
+                                        </MultiDataTrigger.Conditions>
+                                        <Setter Property="Foreground" Value="#4A6286"/>
+                                    </MultiDataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </ToggleButton>
+
+            <TextBlock Grid.Column="2"
                        Text="{Binding Strings.ByAuthor}"
                        Style="{StaticResource SecondaryTextStyle}"
                        VerticalAlignment="Center"
-                       Margin="0,0,14,0"/>
+                       Margin="0,0,8,0"/>
 
-            <Button Grid.Column="2"
+            <Button Grid.Column="3"
                     Content="{Binding ThemeToggleText}"
                     Command="{Binding ToggleThemeCommand}"
                     Style="{StaticResource ToolbarChipButtonStyle}"/>
@@ -556,55 +720,187 @@
 
         <Border Grid.Row="2"
                 Style="{StaticResource CardBorderStyle}"
-                Padding="16"
-                Margin="0,0,0,14">
+                Padding="9"
+                Margin="0,0,0,8">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <Grid>
+                <Grid Grid.Row="0">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="280"/>
+                        <ColumnDefinition Width="222"/>
+                        <ColumnDefinition Width="10"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <StackPanel Grid.Column="0" Margin="0,0,22,0">
+                    <StackPanel Grid.Column="0">
                         <TextBlock Text="{Binding Strings.TargetAddress}" Style="{StaticResource SectionLabelTextStyle}"/>
                         <TextBox Text="{Binding TargetAddress, UpdateSourceTrigger=PropertyChanged}"
-                                 Margin="0,10,0,0"
-                                 Style="{StaticResource InputTextBoxStyle}"/>
+                                 Margin="0,6,0,0"
+                                 Style="{StaticResource CompactInputTextBoxStyle}"/>
                         <TextBlock Text="支持域名与 IP 地址"
-                                   Margin="2,8,0,0"
-                                   FontSize="12"
+                                   Margin="2,4,0,0"
+                                   FontSize="11"
                                    Style="{StaticResource SecondaryTextStyle}"/>
                     </StackPanel>
 
-                    <WrapPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <Button Content="{Binding StartButtonText}"
-                                Command="{Binding StartCommand}"
-                                IsEnabled="{Binding CanStart}"
-                                Style="{StaticResource PrimaryActionButtonStyle}"/>
-                        <Button Content="{Binding StopButtonText}"
-                                Command="{Binding StopCommand}"
-                                IsEnabled="{Binding CanStop}"
-                                Style="{StaticResource OutlineActionButtonStyle}"/>
-                        <Button Content="{Binding Strings.ExportData}"
-                                Command="{Binding ExportCommand}"
-                                IsEnabled="{Binding CanExport}"
-                                Style="{StaticResource LightBlueActionButtonStyle}"/>
-                        <Button Content="{Binding Strings.ClearData}"
-                                Command="{Binding ClearCommand}"
-                                IsEnabled="{Binding CanClear}"
-                                Margin="0"
-                                Style="{StaticResource OutlineActionButtonStyle}"/>
-                    </WrapPanel>
+                    <Grid Grid.Column="2" VerticalAlignment="Top">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <WrapPanel Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Button Content="{Binding StartButtonText}"
+                                    Command="{Binding StartCommand}"
+                                    IsEnabled="{Binding CanStart}"
+                                    Style="{StaticResource PrimaryActionButtonStyle}"/>
+                            <Button Content="{Binding StopButtonText}"
+                                    Command="{Binding StopCommand}"
+                                    IsEnabled="{Binding CanStop}"
+                                    Style="{StaticResource OutlineActionButtonStyle}"/>
+                            <Button Content="{Binding Strings.ExportData}"
+                                    Command="{Binding ExportCommand}"
+                                    IsEnabled="{Binding CanExport}"
+                                    Style="{StaticResource LightBlueActionButtonStyle}"/>
+                            <Button Content="{Binding Strings.ClearData}"
+                                    Command="{Binding ClearCommand}"
+                                    IsEnabled="{Binding CanClear}"
+                                    Margin="0"
+                                    Style="{StaticResource OutlineActionButtonStyle}"/>
+                        </WrapPanel>
+
+                        <Border Grid.Row="1"
+                                Margin="0,6,0,0"
+                                Padding="9,6"
+                                CornerRadius="12"
+                                BorderThickness="1">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Setter Property="Background" Value="#F7FAFF"/>
+                                    <Setter Property="BorderBrush" Value="#D9E6F8"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsTimerMenuOpen}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding IsDarkTheme}" Value="True">
+                                            <Setter Property="Background" Value="#0F1726"/>
+                                            <Setter Property="BorderBrush" Value="#22324A"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="150"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <CheckBox Content="启用定时停止"
+                                              IsChecked="{Binding IsAutoStopEnabled}"
+                                              IsEnabled="{Binding CanEditAutoStopSettings}"
+                                              Style="{StaticResource OptionCheckBoxStyle}"/>
+                                    <TextBlock Text="到时自动结束当前测试"
+                                               Margin="10,0,0,0"
+                                               VerticalAlignment="Center"
+                                               FontSize="11"
+                                               Style="{StaticResource SecondaryTextStyle}"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="时长"
+                                               Margin="0,0,8,0"
+                                               VerticalAlignment="Center"
+                                               Style="{StaticResource SectionLabelTextStyle}"/>
+
+                                    <TextBox Text="{Binding AutoStopHours, UpdateSourceTrigger=PropertyChanged}"
+                                             IsEnabled="{Binding CanEditAutoStopSettings}"
+                                             Style="{StaticResource TimeSegmentTextBoxStyle}"/>
+
+                                    <TextBlock Text=":"
+                                               Margin="6,0"
+                                               VerticalAlignment="Center"
+                                               FontSize="18"
+                                               FontWeight="SemiBold"
+                                               Style="{StaticResource PrimaryTextStyle}"/>
+
+                                    <TextBox Text="{Binding AutoStopMinutes, UpdateSourceTrigger=PropertyChanged}"
+                                             IsEnabled="{Binding CanEditAutoStopSettings}"
+                                             Style="{StaticResource TimeSegmentTextBoxStyle}"/>
+
+                                    <TextBlock Text=":"
+                                               Margin="6,0"
+                                               VerticalAlignment="Center"
+                                               FontSize="18"
+                                               FontWeight="SemiBold"
+                                               Style="{StaticResource PrimaryTextStyle}"/>
+
+                                    <TextBox Text="{Binding AutoStopSeconds, UpdateSourceTrigger=PropertyChanged}"
+                                             IsEnabled="{Binding CanEditAutoStopSettings}"
+                                             Style="{StaticResource TimeSegmentTextBoxStyle}"/>
+
+                                    <TextBlock Text="时 / 分 / 秒"
+                                               Margin="8,0,0,0"
+                                               VerticalAlignment="Center"
+                                               FontSize="10"
+                                               Style="{StaticResource SecondaryTextStyle}"/>
+                                </StackPanel>
+
+                                <Border Grid.Column="4"
+                                        Padding="9,6"
+                                        CornerRadius="10"
+                                        BorderThickness="1"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="#FFFFFF"/>
+                                            <Setter Property="BorderBrush" Value="#D9E6F8"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsDarkTheme}" Value="True">
+                                                    <Setter Property="Background" Value="#121A29"/>
+                                                    <Setter Property="BorderBrush" Value="#22324A"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+
+                                    <StackPanel>
+                                        <CheckBox Content="自动导出 CSV"
+                                                  IsChecked="{Binding AutoExportOnTimedStop}"
+                                                  IsEnabled="{Binding CanEditAutoExportOption}"
+                                                  Style="{StaticResource OptionCheckBoxStyle}"/>
+                                        <TextBlock Text="只导出当前会话，不会带上旧记录。"
+                                                   Margin="0,3,0,0"
+                                                   TextWrapping="Wrap"
+                                                   FontSize="10"
+                                                   Style="{StaticResource SecondaryTextStyle}"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </Grid>
                 </Grid>
 
-                <StackPanel Grid.Row="1" Margin="0,14,0,0">
-                    <TextBlock Text="{Binding Strings.QuickNodes}" Style="{StaticResource SectionLabelTextStyle}"/>
-                    <WrapPanel Margin="0,10,0,0">
+                <Grid Grid.Row="1" Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="{Binding Strings.QuickNodes}"
+                               Margin="0,0,12,0"
+                               VerticalAlignment="Center"
+                               Style="{StaticResource SectionLabelTextStyle}"/>
+                    <WrapPanel Grid.Column="1">
                         <Button Content="百度" Tag="baidu.com" Click="NodeButton_Click" Style="{StaticResource QuickNodeButtonStyle}"/>
                         <Button Content="谷歌" Tag="google.com" Click="NodeButton_Click" Style="{StaticResource QuickNodeButtonStyle}"/>
                         <Button Content="Cloudflare" Tag="cloudflare.com" Click="NodeButton_Click" Style="{StaticResource QuickNodeButtonStyle}"/>
@@ -612,20 +908,20 @@
                         <Button Content="腾讯云" Tag="qq.com" Click="NodeButton_Click" Style="{StaticResource QuickNodeButtonStyle}"/>
                         <Button Content="B站" Tag="bilibili.com" Click="NodeButton_Click" Style="{StaticResource QuickNodeButtonStyle}"/>
                         <Button Content="114DNS" Tag="114.114.114.114" Click="NodeButton_Click" Style="{StaticResource QuickNodeButtonStyle}"/>
-                        <Button Content="谷歌DNS" Tag="8.8.8.8" Click="NodeButton_Click" Style="{StaticResource QuickNodeButtonStyle}" Margin="0,0,0,10"/>
+                        <Button Content="谷歌DNS" Tag="8.8.8.8" Click="NodeButton_Click" Style="{StaticResource QuickNodeButtonStyle}"/>
                     </WrapPanel>
-                </StackPanel>
+                </Grid>
             </Grid>
         </Border>
 
-        <Grid Grid.Row="3" Margin="0,0,0,14">
+        <Grid Grid.Row="3" Margin="0,0,0,10">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="260"/>
-                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="236"/>
+                <ColumnDefinition Width="10"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="14">
+            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="12">
                 <ScrollViewer VerticalScrollBarVisibility="Auto"
                               HorizontalScrollBarVisibility="Disabled"
                               Background="Transparent"
@@ -634,37 +930,37 @@
                         <Style TargetType="ScrollBar" BasedOn="{StaticResource ModernScrollBarStyle}"/>
                     </ScrollViewer.Resources>
                     <StackPanel>
-                        <Border Style="{StaticResource InnerMetricCardStyle}" Padding="16" Margin="0,0,0,12">
+                        <Border Style="{StaticResource InnerMetricCardStyle}" Padding="14" Margin="0,0,0,10">
                             <StackPanel>
                                 <TextBlock Text="{Binding Strings.CurrentLatencyLabel}" Style="{StaticResource SectionLabelTextStyle}"/>
-                                <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                                     <TextBlock Text="{Binding CurrentLatency}" Style="{StaticResource AccentMetricValueTextStyle}"/>
                                     <TextBlock Text=" ms" Margin="6,0,0,6" VerticalAlignment="Bottom" Style="{StaticResource SecondaryTextStyle}"/>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
 
-                        <Grid Margin="0,0,0,12">
+                        <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="10"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" Style="{StaticResource InnerMetricCardStyle}" Padding="16">
+                            <Border Grid.Column="0" Style="{StaticResource InnerMetricCardStyle}" Padding="14">
                                 <StackPanel>
                                     <TextBlock Text="{Binding Strings.AvgLatencyLabel}" Style="{StaticResource SectionLabelTextStyle}"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                                         <TextBlock Text="{Binding AverageLatency}" Style="{StaticResource MetricValueTextStyle}"/>
                                         <TextBlock Text=" ms" Margin="6,0,0,6" VerticalAlignment="Bottom" Style="{StaticResource SecondaryTextStyle}"/>
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
 
-                            <Border Grid.Column="2" Style="{StaticResource InnerMetricCardStyle}" Padding="16">
+                            <Border Grid.Column="2" Style="{StaticResource InnerMetricCardStyle}" Padding="14">
                                 <StackPanel>
                                     <TextBlock Text="{Binding Strings.MaxLatencyLabel}" Style="{StaticResource SectionLabelTextStyle}"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                                         <TextBlock Text="{Binding MaxLatency}" Style="{StaticResource MetricValueTextStyle}"/>
                                         <TextBlock Text=" ms" Margin="6,0,0,6" VerticalAlignment="Bottom" Style="{StaticResource SecondaryTextStyle}"/>
                                     </StackPanel>
@@ -672,76 +968,76 @@
                             </Border>
                         </Grid>
 
-                        <Grid Margin="0,0,0,12">
+                        <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="10"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" Style="{StaticResource InnerMetricCardStyle}" Padding="16">
+                            <Border Grid.Column="0" Style="{StaticResource InnerMetricCardStyle}" Padding="14">
                                 <StackPanel>
                                     <TextBlock Text="{Binding Strings.MinLatencyLabel}" Style="{StaticResource SectionLabelTextStyle}"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
                                         <TextBlock Text="{Binding MinLatency}" Style="{StaticResource MetricValueTextStyle}"/>
                                         <TextBlock Text=" ms" Margin="6,0,0,6" VerticalAlignment="Bottom" Style="{StaticResource SecondaryTextStyle}"/>
                                     </StackPanel>
                                 </StackPanel>
                             </Border>
 
-                            <Border Grid.Column="2" Style="{StaticResource InnerMetricCardStyle}" Padding="16">
+                            <Border Grid.Column="2" Style="{StaticResource InnerMetricCardStyle}" Padding="14">
                                 <StackPanel>
                                     <TextBlock Text="{Binding Strings.PacketLoss}" Style="{StaticResource SectionLabelTextStyle}"/>
-                                    <TextBlock Text="{Binding PacketLoss}" Margin="0,12,0,0" Style="{StaticResource MetricValueTextStyle}"/>
+                                    <TextBlock Text="{Binding PacketLoss}" Margin="0,10,0,0" Style="{StaticResource MetricValueTextStyle}"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
 
-                        <Grid Margin="0,0,0,12">
+                        <Grid Margin="0,0,0,10">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="10"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0" Style="{StaticResource InnerMetricCardStyle}" Padding="16">
+                            <Border Grid.Column="0" Style="{StaticResource InnerMetricCardStyle}" Padding="14">
                                 <StackPanel>
                                     <TextBlock Text="{Binding Strings.TotalPings}" Style="{StaticResource SectionLabelTextStyle}"/>
-                                    <TextBlock Text="{Binding TotalPings}" Margin="0,12,0,0" Style="{StaticResource MetricValueTextStyle}"/>
+                                    <TextBlock Text="{Binding TotalPings}" Margin="0,10,0,0" Style="{StaticResource MetricValueTextStyle}"/>
                                 </StackPanel>
                             </Border>
 
-                            <Border Grid.Column="2" Style="{StaticResource InnerMetricCardStyle}" Padding="16">
+                            <Border Grid.Column="2" Style="{StaticResource InnerMetricCardStyle}" Padding="14">
                                 <StackPanel>
                                     <TextBlock Text="{Binding Strings.PacketLossCount}" Style="{StaticResource SectionLabelTextStyle}"/>
-                                    <TextBlock Text="{Binding PacketLossCount}" Margin="0,12,0,0" Style="{StaticResource MetricValueTextStyle}"/>
+                                    <TextBlock Text="{Binding PacketLossCount}" Margin="0,10,0,0" Style="{StaticResource MetricValueTextStyle}"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
 
-                        <Border Style="{StaticResource InnerMetricCardStyle}" Padding="16" Margin="0,0,0,12">
+                        <Border Style="{StaticResource InnerMetricCardStyle}" Padding="14" Margin="0,0,0,10">
                             <StackPanel>
                                 <TextBlock Text="{Binding Strings.TestStartTime}" Style="{StaticResource SectionLabelTextStyle}"/>
                                 <TextBlock Text="{Binding TestStartTime}"
-                                           Margin="0,12,0,0"
-                                           FontSize="15"
+                                           Margin="0,10,0,0"
+                                           FontSize="14"
                                            FontWeight="SemiBold"
                                            TextWrapping="Wrap"
                                            Style="{StaticResource PrimaryTextStyle}"/>
                             </StackPanel>
                         </Border>
 
-                        <Border Style="{StaticResource InnerMetricCardStyle}" Padding="16">
+                        <Border Style="{StaticResource InnerMetricCardStyle}" Padding="14">
                             <StackPanel>
                                 <TextBlock Text="{Binding Strings.TestDuration}" Style="{StaticResource SectionLabelTextStyle}"/>
-                                <TextBlock Text="{Binding TestDuration}" Margin="0,12,0,0" Style="{StaticResource MetricValueTextStyle}"/>
+                                <TextBlock Text="{Binding TestDuration}" Margin="0,10,0,0" Style="{StaticResource MetricValueTextStyle}"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
 
-            <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}" Padding="16">
+            <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}" Padding="14">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -766,25 +1062,30 @@
                         </StackPanel>
 
                         <Border Grid.Column="1"
-                                Padding="8,4"
-                                CornerRadius="999"
-                                BorderThickness="1">
+                                Padding="10,6"
+                                CornerRadius="9"
+                                BorderThickness="1"
+                                VerticalAlignment="Center">
                             <Border.Style>
                                 <Style TargetType="Border">
-                                    <Setter Property="Background" Value="#EAF2FF"/>
-                                    <Setter Property="BorderBrush" Value="#D1E1FF"/>
+                                    <Setter Property="Background" Value="#F8FBFF"/>
+                                    <Setter Property="BorderBrush" Value="#D8E5F8"/>
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding IsDarkTheme}" Value="True">
-                                            <Setter Property="Background" Value="#16284A"/>
-                                            <Setter Property="BorderBrush" Value="#26467E"/>
+                                            <Setter Property="Background" Value="#111C2F"/>
+                                            <Setter Property="BorderBrush" Value="#223754"/>
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Border.Style>
-                            <TextBlock Text="右侧最新" FontSize="11" FontWeight="SemiBold">
+                            <TextBlock Text="最新点"
+                                       FontSize="11"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       HorizontalAlignment="Center">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
-                                        <Setter Property="Foreground" Value="#2563EB"/>
+                                        <Setter Property="Foreground" Value="#31507A"/>
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding IsDarkTheme}" Value="True">
                                                 <Setter Property="Foreground" Value="#D7E8FF"/>
@@ -799,13 +1100,13 @@
                     <lvc:CartesianChart Grid.Row="1"
                                         x:Name="LatencyChart"
                                         Background="Transparent"
-                                        MinHeight="220"
-                                        Margin="0,12,0,0"/>
+                                        MinHeight="210"
+                                        Margin="0,10,0,0"/>
                 </Grid>
             </Border>
         </Grid>
 
-        <Border Grid.Row="4" Style="{StaticResource CardBorderStyle}" Padding="12,8">
+        <Border Grid.Row="4" Style="{StaticResource CardBorderStyle}" Padding="10,7">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
